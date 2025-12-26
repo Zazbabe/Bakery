@@ -1,0 +1,38 @@
+﻿#mmWrapper { display: none; width: 90%; -webkit-overflow-scrolling: touch; position: fixed; top: 0; right: 0; left: 0; bottom: 0; z-index: 10000; overflow-y: scroll; overflow-x: hidden; background: #fff; box-sizing: border-box; border-bottom: 5px solid #4f2117; }
+.mmChild,
+.mmLvl1 { height: 100%; position: absolute; top: 0; left: -100%; width: 100%; background: #fff; }
+.mmLvl1 { left: auto; left: 100%; }
+
+#mmWrapper .active-page { transition: .5s ease-in-out; left: 0%; }
+#mmWrapper .old-page { transition: .5s ease-in-out; left: 100%; }
+#mmWrapper .old-page-reverse { transition: .5s ease-in-out; left: -100%; }
+.mmLvl1 { height: 100%; }
+.mmHeader { padding: 15px 35px; display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
+    .mmHeader a { display: inline-flex; align-items: center; color: #000; }
+        .mmHeader a img { margin: 0 5px 0 0; }
+    .mmHeader .mmClose { color: #4f2117; font-size: 20px; cursor: pointer; margin-left: auto; }
+    .mmHeader .mmGoBack { cursor: pointer; display: flex; align-items: center; line-height: 1em; gap: 10px; }
+        .mmHeader .mmGoBack i { font-size: 22px; margin: 0 10px 0 0; position: relative; bottom: 1px; }
+
+.mmBody.gray { height: 100%; }
+
+.mmTopCategory { background: #f3ddd8; padding: 20px 35px; border-bottom: 1px solid #fff; }
+    .mmTopCategory p { font-size: 18px; font-weight: 600; margin: 0; }
+    .mmTopCategory a { font-size: 14px; font-weight: 600; }
+
+.mmCategory { background: #fbf6f5; cursor: pointer; line-height: 1em; display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 600; border-bottom: 1px solid #fff; }
+    .mmCategory .expandBtn.full { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 35px 0 0;}
+    .mmCategory .expandBtn.full span {font-size:16px; text-align:left;}
+    .mmCategory .expandBtn { font-size: 22px; width: 40%; padding: 15px 35px 15px 0; text-align: right; box-sizing: border-box; }
+        .mmCategory a,
+        .mmCategory span.topMenuItem,
+        .mmCategory .expandBtn.full span { color: #4f2117; font-weight: 600; width: 60%; padding: 15px 0 15px 35px; box-sizing: border-box; text-decoration: none; }
+        .mmCategory a.full { width: 100%; }
+
+.mmNodes { margin: 10px 0; }
+.mmNode { padding: 10px 35px; }
+    .mmNode a { color: #4f2117; text-decoration:none; }
+        .mmNode a.selected { font-weight: bold; }
+
+.mmSocialMedia { border-top: 1px solid #70707020; padding: 10px 35px; }
+.mmSocialMedia h3 {font-weight:bold;}

@@ -1,0 +1,65 @@
+﻿$(function () {
+    $(".searchIcon").click(function () {
+        var isVisible = $("#searchContainer").is(":visible");
+
+        $("#searchContainer").slideToggle(400);
+
+        if (!isVisible) {
+            $(".mainSearchTb").focus();
+        } else {
+            $(".header.headerstart").animate({ top: "0px" }, 400);
+        }
+    });
+
+    $("#closeSearchBtn").click(function () {
+        $("#searchContainer").slideUp();
+    });
+
+    $(".mainSearchTb").on("keyup keypress", function (event) {
+        if (shouldTriggerSearch(event.keyCode)) {
+            $(".searchBox .searchload").show();
+            searchDelay(function () {
+                refreshSearchResults($(".mainSearchTb").val());
+            }, 250);
+        }
+    });
+    function shouldTriggerSearch(keycode) {
+        var blacklist = [9, 16, 17, 18, 19, 20, 27, 33, 34, 35, 36, 37, 38, 39, 40, 45, 46];
+        return blacklist.indexOf(keycode) === -1;
+    }
+
+    var searchDelay = (function () {
+        var timer = 0;
+        return function (callback, ms) {
+            clearTimeout(timer);
+            timer = setTimeout(callback, ms);
+        };
+    })();
+
+    function refreshSearchResults(sSearchQuery) {
+        $.ajax({
+            type: "POST",
+            url: "/Template/Output/Search.asmx/StartSearch",
+            data: "{'sSearchQuery': '" + sSearchQuery + "'}",
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (msg) {
+                AjaxSucceeded(msg);
+            },
+            error: AjaxFailed
+        });
+    }
+
+    function AjaxSucceeded(result) {
+        $(".searchBox").addClass("active");
+        $("#searchResults").html($(result.d));
+        $(".searchBox .searchload").hide();
+
+    }
+
+    function AjaxFailed(result) {
+        $(".searchBox").addClass("active");
+        $("#searchResults").html(result.statusText);
+        $(".searchBox .searchload").hide();
+    }
+});

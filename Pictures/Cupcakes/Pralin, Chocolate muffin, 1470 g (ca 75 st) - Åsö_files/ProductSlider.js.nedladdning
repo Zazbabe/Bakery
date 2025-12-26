@@ -1,0 +1,269 @@
+﻿window.addEventListener('load', function () {
+    function swipedetect(el, callback) {
+
+        var touchsurface = el,
+            swipedir,
+            startX,
+            startY,
+            distX,
+            distY,
+            threshold = 75, //required min distance traveled to be considered swipe
+            restraint = 50, // maximum distance allowed at the same time in perpendicular direction
+            allowedTime = 300, // maximum time allowed to travel that distance
+            elapsedTime,
+            startTime,
+            handleswipe = callback || function (swipedir) { }
+
+        touchsurface.addEventListener('touchstart', function (e) {
+            var touchobj = e.changedTouches[0]
+            swipedir = 'none'
+            dist = 0
+            startX = touchobj.pageX
+            startY = touchobj.pageY
+            startTime = new Date().getTime() // record time when finger first makes contact with surface
+
+        }, false)
+
+        touchsurface.addEventListener('touchmove', function (e) {
+            var touchobj = e.changedTouches[0];
+            var deltaX = Math.abs(touchobj.pageX - startX);
+            var deltaY = Math.abs(touchobj.pageY - startY);
+
+            if (deltaX > deltaY) {
+                e.preventDefault(); // Endast förhindra scroll vid horisontella swipes
+            }
+        }, false);
+
+        touchsurface.addEventListener('touchend', function (e) {
+            var touchobj = e.changedTouches[0]
+            distX = touchobj.pageX - startX // get horizontal dist traveled by finger while in contact with surface
+            distY = touchobj.pageY - startY // get vertical dist traveled by finger while in contact with surface
+            elapsedTime = new Date().getTime() - startTime // get time elapsed
+            if (elapsedTime <= allowedTime) { // first condition for awipe met
+                if (Math.abs(distX) >= threshold && Math.abs(distY) <= restraint) { // 2nd condition for horizontal swipe met
+                    swipedir = (distX < 0) ? 'left' : 'right' // if dist traveled is negative, it indicates left swipe
+                }
+                else if (Math.abs(distY) >= threshold && Math.abs(distX) <= restraint) { // 2nd condition for vertical swipe met
+                    swipedir = (distY < 0) ? 'up' : 'down' // if dist traveled is negative, it indicates up swipe
+                }
+            }
+            if (this.classList.contains("last") && swipedir == "left") {
+                swipedir = "none";
+            }
+            else if (this.classList.contains("first") && swipedir == "right") {
+                swipedir = "none";
+            }
+            handleswipe(swipedir);
+            if (swipedir == "right" || swipedir == "left") {
+                e.preventDefault();
+            }
+        }, false)
+
+    }
+    var productSliders = $(".productSlider");
+    for (var i = 0; i < productSliders.length; i++) {
+        HandleProductFades(productSliders[i]);
+    }
+    var categorySliders = $(".categorySlider");
+    for (var i = 0; i < categorySliders.length; i++) {
+        HandleCategoryFades(categorySliders[i]);
+    }
+    $(document).on("click", ".productSliderLeft.active", function () {
+        var productSlider = $(this).parent().parent().next();
+        var productSliderButtons = $(this).parent();
+        MoveProductLeft(productSlider, productSliderButtons);
+    });
+
+    $(document).on("click", ".productSliderRight.active", function () {
+        var productSlider = $(this).parent().parent().next();
+        var productSliderButtons = $(this).parent();
+        MoveProductRight(productSlider, productSliderButtons);
+    });
+    $(document).on("click", ".categorySliderLeft.active", function () {
+        MoveCategoryLeft();
+    });
+
+    $(document).on("click", ".categorySliderRight.active", function () {
+        MoveCategoryRight();
+    });
+    function MoveProductRight(productSlider, productSliderButtons) {
+        var sliderCounter = $(productSlider).find(".sliderCounter");
+        console.log(sliderCounter);
+        var movePos = parseInt($(sliderCounter).html());
+        movePos += 1;
+        $(sliderCounter).html(movePos);
+        MoveProducts(productSlider);
+        HandleProductBtns(productSlider, productSliderButtons);
+        HandleProductFades(productSlider);
+    }
+    function MoveProductLeft(productSlider, productSliderButtons) {
+        var sliderCounter = $(productSlider).find(".sliderCounter");
+        var movePos = parseInt($(sliderCounter).html());
+        movePos -= 1;
+        $(sliderCounter).html(movePos);
+        MoveProducts(productSlider);
+        HandleProductBtns(productSlider, productSliderButtons);
+        HandleProductFades(productSlider);
+    }
+    function MoveCategoryRight() {
+        var sliderCounter = $(".categorySlider").find(".sliderCounter");
+        var movePos = parseInt($(sliderCounter).html());
+        movePos += 1;
+        $(sliderCounter).html(movePos);
+        MoveCategories();
+        HandleCategoryBtns();
+        HandleCategoryFades();
+    }
+    function MoveCategoryLeft() {
+        var sliderCounter = $(".categorySlider").find(".sliderCounter");
+        var movePos = parseInt($(sliderCounter).html());
+        movePos -= 1;
+        $(sliderCounter).html(movePos);
+        MoveCategories();
+        HandleCategoryBtns();
+        HandleCategoryFades();
+    }
+
+    function HandleProductFades(productSlider) {
+
+        var sliderCounter = $(productSlider).find(".sliderCounter");
+        var movePos = parseInt($(sliderCounter).html());
+        var nr = 0;
+        if (window.innerWidth < 1686) {
+            nr = 0;
+        }
+        var i = 0;
+        $(productSlider).find(".productSliderItem").each(function () {
+            if (i + movePos > nr) {
+                $(this).addClass("faded");
+            }
+            else {
+                $(this).removeClass("faded");
+            }
+            i++;
+        });
+
+    }
+    function HandleCategoryFades() {
+        var sliderCounter = $(".categorySlider").find(".sliderCounter");
+        var movePos = parseInt($(sliderCounter).html());
+
+        var nr = 0;
+        if (window.innerWidth < 1686) {
+            nr = 0;
+        }
+        var i = 0;
+        $(".categorySlider .sliderItem").each(function () {
+            if (i + movePos > nr) {
+                $(this).addClass("faded");
+            }
+            else {
+                $(this).removeClass("faded");
+            }
+            i++;
+        });
+
+    }
+
+    function HandleProductBtns(productSlider, productSliderButtons) {
+        var sliderCounter = $(productSlider).find(".sliderCounter");
+        var movePos = parseInt($(sliderCounter).html());
+        var nr = 3;
+        if (window.innerWidth < 1686) {
+            nr = 1;
+        }
+        var puffitems = $(productSlider).find(".productSliderItem").length;
+        if (movePos == 0) {
+            $(productSliderButtons).find(".productSliderRight").addClass("inactive").removeClass("active");
+            $(productSliderButtons).find(".productSliderLeft").removeClass("inactive").addClass("active");
+        }
+        else {
+            var pos = movePos * -1;
+            if (puffitems - pos == nr) {
+                $(productSliderButtons).find(".productSliderLeft").addClass("inactive").removeClass("active");
+                $(productSliderButtons).find(".productSliderRight").removeClass("inactive").addClass("active");
+
+            }
+            else {
+                $(productSliderButtons).find(".productSliderRight").removeClass("inactive").addClass("active");
+                $(productSliderButtons).find(".productSliderLeft").removeClass("inactive").addClass("active");
+            }
+        }
+    }
+    function HandleCategoryBtns() {
+        var sliderCounter = $(".categorySlider").find(".sliderCounter");
+        var movePos = parseInt($(sliderCounter).html());
+
+        var nr = 2;
+        if (window.innerWidth < 1686) {
+            nr = 1;
+        }
+        var puffitems = $(".categorySlider .sliderItem").length;
+        if (movePos == 0) {
+            $(".categorySliderRight").addClass("inactive").removeClass("active");
+            $(".categorySliderLeft").removeClass("inactive").addClass("active");
+        }
+        else {
+            var pos = movePos * -1;
+            if (puffitems - pos == nr) {
+                $(".categorySliderLeft").addClass("inactive").removeClass("active");
+                $(".categorySliderRight").removeClass("inactive").addClass("active");
+
+            }
+            else {
+                $(".categorySliderRight").removeClass("inactive").addClass("active");
+                $(".categorySliderLeft").removeClass("inactive").addClass("active");
+            }
+        }
+    }
+
+    function MoveProducts(productSlider) {
+        var sliderCounter = $(productSlider).find(".sliderCounter");
+        var movePos = parseInt($(sliderCounter).html());
+        var puffitem = $(productSlider).find(".productSliderItem").first();
+        var width = parseInt(puffitem.outerWidth());
+        var margin = 20;
+        var puffWidth = (width + margin) * movePos;
+        $(productSlider).animate({ "left": puffWidth + "px" });
+    }
+    function MoveCategories() {
+        var sliderCounter = $(".categorySlider").find(".sliderCounter");
+        var movePos = parseInt($(sliderCounter).html());
+        var puffitem = $(".categorySlider .sliderItem").first();
+        var width = parseInt(puffitem.outerWidth());
+        var margin = 20;
+        var puffWidth = (width + margin) * movePos;
+        $(".categorySlider").animate({ "left": puffWidth + "px" });
+    }
+
+    var puffitems = document.getElementsByClassName('productSliderItem');
+    for (let i = 0; i < puffitems.length; i++) {
+        let puffitem = puffitems[i];
+        swipedetect(puffitem, function (swipedir) {
+            let productSlider = puffitem.closest('.productSlider');
+            let productSliderButtons = productSlider.closest('.productSliderWrapper').querySelector('.productSliderButtons');
+            let btnRight = productSliderButtons.querySelector('.productSliderRight');
+            let btnLeft = productSliderButtons.querySelector('.productSliderLeft');
+
+            if (swipedir === "right" && btnRight.classList.contains("active")) {
+                MoveProductRight(productSlider, productSliderButtons);
+            } else if (swipedir === "left" && btnLeft.classList.contains("active")) {
+                MoveProductLeft(productSlider, productSliderButtons);
+            }
+        });
+    }
+    var categoryPuffitems = document.getElementsByClassName('categorySliderItem');
+    for (let i = 0; i < categoryPuffitems.length; i++) {
+        let puffitem = categoryPuffitems[i];
+        swipedetect(puffitem, function (swipedir) {
+            let btnRight = document.querySelector('.categorySliderRight');
+            let btnLeft = document.querySelector('.categorySliderLeft');
+
+            if (swipedir === "right" && btnRight.classList.contains("active")) {
+                MoveCategoryRight();
+            } else if (swipedir === "left" && btnLeft.classList.contains("active")) {
+                MoveCategoryLeft();
+            }
+        });
+    }
+}, false)

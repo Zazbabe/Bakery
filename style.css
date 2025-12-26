@@ -1,0 +1,68 @@
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+    background-color: #faf0f5;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Style the header */
+.header {
+  background-color: #faf0f5;
+  padding: 30px;
+  text-align: center;
+  font-size: 35px;
+}
+
+h2{
+    display: flex;
+    align-self: center;
+}
+
+/* Container for flexboxes */
+.row {
+display: flex;  
+align-items: center;
+flex-direction: column;
+background-color: lightcoral; 
+}
+
+.column {
+    display: flex;
+    flex-direction: row;
+    justify-content:space-evenly; 
+    align-items: flex-start;
+    align-content: center;
+  background-color: lightcoral;
+}
+
+/* Style the footer */
+.footer {
+  background-color: #faf0f5;
+  padding: 10px;
+  text-align: center;
+}
+
+/* Responsive layout - makes the two columns stack on top of each other instead of next to each other */
+@media (max-width: 600px) {
+  .row {
+    -webkit-flex-direction: column;
+    flex-direction: column;
+  }
+}
+
+.image-container {
+  width: 200px;
+  height: 300px;
+  border: 1px solid black;
+  margin-bottom: 25px;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: scale-down;
+}
+</style>

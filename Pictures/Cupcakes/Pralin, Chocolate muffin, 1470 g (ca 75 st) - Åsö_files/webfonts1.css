@@ -1,0 +1,72 @@
+@font-face {
+    font-family: 'Portrait';
+    src: url('Portrait-Medium.woff2') format('woff2'),
+        url('Portrait-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Portrait';
+    src: url('Portrait-LightItalic.woff2') format('woff2'),
+        url('Portrait-LightItalic.woff') format('woff');
+    font-weight: 300;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'National 2';
+    src: url('National2-Medium.woff2') format('woff2'),
+        url('National2-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'National 2';
+    src: url('National2-RegularItalic.woff2') format('woff2'),
+        url('National2-RegularItalic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'National 2';
+    src: url('National2-Regular.woff2') format('woff2'),
+        url('National2-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'National 2';
+    src: url('National2-Bold.woff2') format('woff2'),
+        url('National2-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Portrait';
+    src: url('Portrait-BoldItalic.woff2') format('woff2'),
+        url('Portrait-BoldItalic.woff') format('woff');
+    font-weight: bold;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Portrait';
+    src: url('Portrait-Light.woff2') format('woff2'),
+        url('Portrait-Light.woff') format('woff');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+

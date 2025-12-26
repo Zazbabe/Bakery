@@ -1,0 +1,49 @@
+﻿$(document).ready(function () {
+
+    var active = "active-page";
+    var old = "old-page";
+    var oldReverse = "old-page-reverse";
+
+    $("#responsive-menu-btn").click(function () {
+        $("#mmWrapper").show();
+        $("body").addClass("hide-overflow");
+        return false;
+    });
+
+    $(".mmClose").click(function () {
+        $("#mmWrapper").hide();
+        $("body").removeClass("hide-overflow");
+        $(".wrapperFilter").hide();
+    });
+
+    $(".mmCategory .expandBtn").click(function () {
+        var id = $(this).attr("data-id");
+        ActivateMenuPage(id, false);
+    });
+
+    $(".mmGoBack").click(function () {
+        var id = $(this).attr("data-parentid");
+        ActivateMenuPage(id, true);
+    });
+
+    $(".mmFilter").click(function () {
+        $("#mmWrapper").hide();
+        $("body").removeClass("hide-overflow");
+    });
+
+    function ActivateMenuPage(id, reverse) {
+        var goBackClass = reverse ? oldReverse : old;
+        $("#mmWrapper .old-page").removeClass(old);
+        $("#mmWrapper .old-page-reverse").removeClass(oldReverse);
+        var current = $("#mmWrapper .active-page");
+        var child = $("#mmWrapper").find("[data-parentid=" + id + "]");
+        $(child).addClass(active);
+        $(current).addClass(goBackClass).removeClass(active);
+        if (reverse) {
+            var parentId = $(child).attr("data-parentid");
+            console.log(parentId);
+            var parent = $("#mmWrapper").find("[data-id=" + parentId + "]").parent().parent().parent();
+            $(parent).addClass(old);
+        }
+    }
+});
